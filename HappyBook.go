@@ -31,3 +31,11 @@ func (h *HappyBook) GetPage() HappyPage {
 		Index:    idx,
 	}
 }
+func (h *HappyBook) DeletePage(page HappyPage) {
+	for i, p := range h.Book {
+		if p.Sentence == page.Sentence {
+			h.Book = append(h.Book[:i], h.Book[i+1:]...)
+			return
+		}
+	}
+}
